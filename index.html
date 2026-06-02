@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PulseCRM | Marketing Performance Dashboard</title>
+    <meta name="description" content="Counsellor marketing performance and team analytics dashboard.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body data-theme="dark">
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <main id="authView" class="auth-layout">
+      <section class="brand-panel">
+        <div class="brand">
+          <span class="brand-mark">P</span>
+          <span>PulseCRM</span>
+        </div>
+        <p class="eyebrow">Marketing intelligence platform</p>
+        <h1>Daily performance, clearly in view.</h1>
+        <p class="hero-copy">A fast, operational dashboard for counselling teams to log lead-source results and for leaders to track conversion, revenue, and team momentum.</p>
+        <div class="hero-kpis">
+          <div><strong>4</strong><span>Teams</span></div>
+          <div><strong>32</strong><span>Counsellors</span></div>
+          <div><strong>Live</strong><span>Insights</span></div>
+        </div>
+      </section>
+
+      <section class="login-card">
+        <div class="theme-row">
+          <span id="modePill" class="status-pill">Demo mode</span>
+          <button class="icon-button" type="button" data-theme-toggle aria-label="Toggle theme">
+            <span class="sun">Light</span><span class="moon">Dark</span>
+          </button>
+        </div>
+        <div class="login-tabs" role="tablist">
+          <button type="button" class="tab active" data-auth-tab="counsellor">Counsellor</button>
+          <button type="button" class="tab" data-auth-tab="admin">Admin</button>
+        </div>
+
+        <form id="counsellorLogin" class="login-form">
+          <h2>Counsellor Login</h2>
+          <p>Use your registered official email to continue.</p>
+          <label>Email ID
+            <input id="emailInput" type="email" placeholder="e.g. rahul@pulsecrm.in" autocomplete="email" required>
+          </label>
+          <button class="primary-button" type="submit">Continue to dashboard</button>
+          <div class="demo-hint">
+            <span>Demo account</span>
+            <button type="button" id="useDemoEmail">ananya@pulsecrm.in</button>
+          </div>
+        </form>
+
+        <form id="adminLogin" class="login-form hidden">
+          <h2>Admin Login</h2>
+          <p>Secure performance control centre access.</p>
+          <label>Admin ID
+            <input id="adminIdInput" type="text" autocomplete="username" required>
+          </label>
+          <label>Password
+            <input id="adminPasswordInput" type="password" autocomplete="current-password" required>
+          </label>
+          <button class="primary-button" type="submit">Open admin dashboard</button>
+          <p class="demo-credential">Demo: <strong>admin</strong> / <strong>Market@2026</strong> <button type="button" id="useDemoAdmin">Use demo login</button></p>
+        </form>
+      </section>
+    </main>
+
+    <div id="appView" class="app-shell hidden">
+      <aside class="sidebar">
+        <div class="brand">
+          <span class="brand-mark">P</span>
+          <span>PulseCRM</span>
+        </div>
+        <nav class="side-nav">
+          <a class="active" href="#overview">Overview</a>
+          <a href="#performance">Performance</a>
+          <a href="#entries">Submissions</a>
+          <a href="#comments">Comments</a>
+        </nav>
+        <div class="sidebar-foot">
+          <div class="integration-status">
+            <span class="dot"></span>
+            <span id="connectionText">Demo database</span>
+          </div>
+          <button id="logoutSidebar" class="ghost-button" type="button">Log out</button>
+        </div>
+      </aside>
+
+      <section class="main-area">
+        <header class="topbar">
+          <button id="mobileMenuButton" class="mobile-menu" type="button" aria-label="Open menu">Menu</button>
+          <div>
+            <p class="eyebrow" id="pageEyebrow">Performance Dashboard</p>
+            <h2 id="pageTitle">Marketing overview</h2>
+          </div>
+          <div class="user-actions">
+            <button class="icon-button" type="button" data-theme-toggle aria-label="Toggle theme">
+              <span class="sun">Light</span><span class="moon">Dark</span>
+            </button>
+            <div id="userBadge" class="user-badge"></div>
+            <button id="logoutTop" class="ghost-button desktop-only" type="button">Logout</button>
+          </div>
+        </header>
+
+        <div id="counsellorDashboard" class="dashboard hidden"></div>
+        <div id="adminDashboard" class="dashboard hidden"></div>
+      </section>
+    </div>
+
+    <template id="sourceCardTemplate">
+      <section class="source-form-card">
+        <div class="source-head">
+          <h4></h4>
+          <span class="conversion-badge">0% conversion</span>
+        </div>
+        <div class="metrics-grid">
+          <label>Total Leads<input type="number" min="0" name="leads" required></label>
+          <label>Connectivity<input type="number" min="0" name="connectivity" required></label>
+          <label>Lead Intent<input type="number" min="0" name="intent" required></label>
+          <label>Positive<input type="number" min="0" name="positive" required></label>
+          <label>Won<input type="number" min="0" name="won" required></label>
+          <label>Revenue / Amount<input type="number" min="0" name="revenue" required></label>
+          <label>Follow-ups<input type="number" min="0" name="followups" required></label>
+          <label>Pending<input type="number" min="0" name="pending" required></label>
+          <label>Conversion %<input type="text" name="conversion" value="0%" readonly></label>
+          <label>Custom Metric<input type="text" name="custom" placeholder="Optional note/value"></label>
+        </div>
+      </section>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
